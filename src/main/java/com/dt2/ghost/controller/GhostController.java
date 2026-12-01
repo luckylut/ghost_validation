@@ -3,6 +3,7 @@ package com.dt2.ghost.controller;
 import com.dt2.ghost.entities.User;
 import com.dt2.ghost.repositories.UserRepository;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -17,7 +18,7 @@ public class GhostController {
 
 
     @PostMapping
-    public String criar(@RequestBody User u){
+    public String criar(@Valid @RequestBody User u){
         return "User Calvo" + repository.save(u);
     }
 
